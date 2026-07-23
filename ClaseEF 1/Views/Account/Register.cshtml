@@ -1,0 +1,70 @@
+@model RegisterViewModel
+
+@{
+    ViewData["Title"] = "Crear Cuenta";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body p-5">
+                <h2 class="text-center mb-4">Crear Cuenta</h2>
+
+                <form method="post" asp-action="Register">
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label">Nombre Completo</label>
+                        <input asp-for="FullName" class="form-control" placeholder="Juan Pérez" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Correo Electrónico</label>
+                        <input asp-for="Email" class="form-control" placeholder="usuario@clinica.com" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Contraseña</label>
+                        <input asp-for="Password" class="form-control" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ConfirmPassword" class="form-label">Confirmar Contraseña</label>
+                        <input asp-for="ConfirmPassword" class="form-control" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Role" class="form-label">Tipo de Usuario</label>
+                        <select asp-for="Role" class="form-select">
+                            <option value="">-- Selecciona un rol --</option>
+                            <option value="Inventario">Inventario (Administrador)</option>
+                            <option value="Cliente">Cliente</option>
+                        </select>
+                        <span asp-validation-for="Role" class="text-danger"></span>
+                    </div>
+
+                    <small class="d-block mb-3 text-muted">
+                        <strong>Inventario:</strong> Acceso completo al sistema de gestión.<br>
+                        <strong>Cliente:</strong> Acceso limitado a citas y servicios.
+                    </small>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">Crear Cuenta</button>
+                    </div>
+                </form>
+
+                <hr class="my-4" />
+
+                <p class="text-center">
+                    ¿Ya tienes cuenta? <a asp-action="Login" class="fw-semibold">Iniciar sesión</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

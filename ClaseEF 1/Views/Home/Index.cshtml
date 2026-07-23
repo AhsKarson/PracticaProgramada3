@@ -1,0 +1,103 @@
+@model ClaseEF.ViewModels.HomeDashboardViewModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="hero-panel p-4 p-lg-5 mb-4">
+    <span class="badge bg-light text-primary mb-3">Proyecto live contra SQL Server local + Identity</span>
+    <h1 class="display-6 fw-bold">ClaseEF <small class="text-muted fs-5">con Autenticación y Roles</small></h1>
+    <p class="lead mb-3">
+        Este proyecto explica Entity Framework Core de manera basica, pero trabajando de verdad sobre tu base
+        <strong>CASO_PRACTICO_MEDICO</strong> en <strong>localhost</strong>, ahora con sistema de autenticación y control de acceso por roles.
+    </p>
+    @if (User.IsInRole("Inventario"))
+    {
+        <div class="alert alert-info" role="alert">
+            <strong>Rol: Inventario (Administrador)</strong> - Tienes acceso completo al sistema. Flujo recomendado: <strong>Clinicas</strong> -> <strong>Especialidades</strong> -> <strong>Servicios</strong> -> <strong>Citas</strong>.
+        </div>
+    }
+    else if (User.IsInRole("Cliente"))
+    {
+        <div class="alert alert-success" role="alert">
+            <strong>Rol: Cliente</strong> - Puedes ver y gestionar citas. Acceso limitado a ciertos módulos.
+        </div>
+    }
+    else if (!User.Identity?.IsAuthenticated ?? true)
+    {
+        <div class="alert alert-warning" role="alert">
+            <strong>No autenticado</strong> - Por favor <a asp-controller="Account" asp-action="Login" class="alert-link">inicia sesión</a> o <a asp-controller="Account" asp-action="Register" class="alert-link">crea una cuenta</a>.
+        </div>
+    }
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-label">Clinicas</div>
+            <div class="stat-value">@Model.TotalClinicas</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-label">Especialidades</div>
+            <div class="stat-value">@Model.TotalEspecialidades</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-label">Servicios</div>
+            <div class="stat-value">@Model.TotalServicios</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-label">Citas</div>
+            <div class="stat-value">@Model.TotalCitas</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h4">Que estas viendo aqui</h2>
+                <ol class="mb-0">
+                    <li><code>ClaseEfContext</code> representa la conexion y las tablas con soporte para Identity.</li>
+                    <li>Las entidades <code>CITA</code>, <code>Clinica</code>, <code>Especialidade</code> y <code>Servicio</code> se generaron desde la base real.</li>
+                    <li>Cada controlador usa EF para hacer CRUD con <code>Add</code>, <code>FindAsync</code>, <code>SaveChangesAsync</code> y <code>Remove</code>.</li>
+                    <li>El acceso a los módulos está protegido con roles: <strong>Inventario</strong> (acceso completo) y <strong>Cliente</strong> (acceso limitado).</li>
+                    <li>Cuando guardas un formulario, el cambio llega a tu SQL Server local de inmediato.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h4">Cadena de conexion activa</h2>
+                <pre class="connection-preview">@Model.ConnectionString</pre>
+                <p class="small text-muted mb-3">
+                    Script para recrear la base con datos demo:
+                    <code>Database/01_Crear_CASO_PRACTICO_MEDICO_Demo.sql</code>
+                </p>
+                <div class="d-grid gap-2">
+                    @if (User.IsInRole("Inventario"))
+                    {
+                        <a class="btn btn-primary" asp-controller="Servicios" asp-action="Index">Ir a Servicios</a>
+                        <a class="btn btn-outline-primary" asp-controller="Citas" asp-action="Index">Ir a Citas</a>
+                    }
+                    else if (User.IsInRole("Cliente"))
+                    {
+                        <a class="btn btn-primary" asp-controller="Citas" asp-action="Index">Ver Mis Citas</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-primary" asp-controller="Account" asp-action="Login">Iniciar Sesión</a>
+                        <a class="btn btn-outline-primary" asp-controller="Account" asp-action="Register">Crear Cuenta</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
